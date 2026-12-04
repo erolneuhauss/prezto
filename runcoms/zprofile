@@ -18,13 +18,13 @@ fi
 #
 
 if [[ -z "$EDITOR" ]]; then
-  export EDITOR='lvim'
+  export EDITOR='nvim'
 fi
 if [[ -z "$VISUAL" ]]; then
-  export VISUAL='lvim'
+  export VISUAL='nvim'
 fi
 if [[ -z "$PAGER" ]]; then
-  export PAGER='bat'
+  export PAGER='less'
   export DELTA_PAGER='less'
 fi
 
@@ -64,12 +64,12 @@ path=(
 # Mouse-wheel scrolling has been disabled by -X (disable screen clearing).
 # Remove -X to enable it.
 if [[ -z "$LESS" ]]; then
-  export LESS='-g -i -M -R -S -w -X -z-4'
+  export LESS='-F -g -i -M -R -S -w -X -z-4'
 fi
 
 # Set the Less input preprocessor.
 # Try both `lesspipe` and `lesspipe.sh` as either might exist on a system.
-if [[ -z "$LESSOPEN" ]] && (( $#commands[(i)lesspipe(|.sh)] )); then
+if [[ -z "$LESSOPEN" ]] && (($#commands[(i)lesspipe(|.sh)])); then
   export LESSOPEN="| /usr/bin/env $commands[(i)lesspipe(|.sh)] %s 2>&-"
 fi
 
@@ -85,4 +85,4 @@ if [ -x /usr/local/bin/eza ]; then
   export EZA_CONFIG_DIR="$XDG_CONFIG_HOME/eza"
 fi
 
-source "$HOME/.rye/env"
+# source "$HOME/.rye/env"

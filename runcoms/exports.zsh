@@ -1,6 +1,10 @@
 # ~/.zprezto/runcoms/exports.zsh
+# if [ -t 0 ]; then
+#   export GPG_TTY="$(tty)"
+# fi
 
 export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore-vcs --follow --exclude '.git' --exclude 'node_modules'"
+
 export FZF_DEFAULT_OPTS="
 --layout=reverse
 --info=inline
@@ -13,13 +17,13 @@ export FZF_DEFAULT_OPTS="
 --bind '?:toggle-preview'
 --bind 'ctrl-a:select-all'
 --bind 'ctrl-y:execute-silent(echo {+} | pbcopy)'
---bind 'ctrl-e:execute(echo {+} | xargs -o lvim)'
+--bind 'ctrl-e:execute(echo {+} | xargs -o vim)'
 --bind 'ctrl-v:execute(code {+})'
 "
 
-export GREP_COLORS='mt=31;40'            # BSD.
+export GREP_COLORS='mt=31;40' # BSD.
 export KUBECONFIG="${HOME}/.kube/config"
 export MANPATH="$HOME/.local/share/man:$MANPATH"
 export MANPATH="/usr/local/share/man"
 export MOAR='-quit-if-one-screen'
-
+export REGISTRY_AUTH_FILE=$HOME/.config/containers/auth.json

@@ -9,6 +9,83 @@ help(){
     bash -c "help $@"
 }
 
+gtauth() {
+  printf 'protocol=https\nhost=gitea-cove.dke.deutz.com\n\n' | git credential fill \
+    | sed -n 's/^password=//p' | gt auth login --credential-store file --yes --with-token
+}
+
+# Usage: gprl --head change/dad-358-configure-alpakahof-prod-cluster
+gprl() {
+  gitea pr list "$@" --json number,title,url \
+  | jq -r '.[] | "#\(.number)  \(.title)  \(.url)"'
+}
+
+# JIRA_* variables set here /home/k679290/gitea-cove.dke.deutz.com/.envrc
+jira-active-sprint() {
+  acli jira board list-sprints --id "$JIRA_BOARD" --json \
+    | jq -r '.sprints[] | select(.state=="active") | .id' | head -n1
+}
+
+jira-sprint-add() {
+  # local sprint; sprint=$(jira-active-sprint)
+  # [ -z "$sprint" ] && { echo "No active sprint on board $JIRA_BOARD" >&2; return 1; }
+  local body; body=$(printf '%s\n' "$@" | jq -R 'ascii_upcase' | jq -sc '{issues: .}')
+  curl -s -o /dev/null -w "sprint $sprint: HTTP %{http_code}\n" \
+    -u "$JIRA_USER:$JIRA_TOKEN" -X POST \
+    -H "Content-Type: application/json" \
+    -d "$body" \
+    "$JIRA_URL/rest/agile/1.0/sprint/$sprint/issue"
+}
+
+# jira cli
+jstart() {
+  jira issue move "$1" "Move to In Progress"
+}
+
+jhold() {
+  jira issue move "$1" "Move to On Hold"
+}
+
+jopen() {
+  jira issue move "$1" "Move to Open"
+}
+
+jreview() {
+  jira issue move "$1" "Tech Review"
+}
+
+jprod() {
+  jira issue move "$1" "Ready for PROD"
+}
+
+jwontdo() {
+  jira issue move "$1" "Won´t do"
+}
+
+jdone() {
+  local key=$1
+  local file comment
+
+  [[ -n $key ]] || {
+    echo "Usage: jdone DAD-380" >&2
+    return 2
+  }
+
+  file=$(mktemp --suffix=.md) || return 1
+  "${JIRA_EDITOR:-${VISUAL:-${EDITOR:-nvim}}}" "$file"
+
+  if [[ ! -s $file ]]; then
+    echo "Empty comment; $key was not changed." >&2
+    rm -f "$file"
+    return 1
+  fi
+
+  comment=$(<"$file")
+  rm -f "$file"
+
+  jira issue move "$key" "Move to Done" --comment "$comment"
+}
+
 function kube-toggle() {
   if (( ${+POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND} )); then
     unset POWERLEVEL9K_KUBECONTEXT_SHOW_ON_COMMAND

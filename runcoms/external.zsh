@@ -8,18 +8,15 @@
 
 eval "$(direnv hook zsh)"
 eval "$(fasd --init auto)"
+
+# I would loved to used thefuck. But it is to slow with my setup and history function
 # eval "$(thefuck --alias)"
 
 # https://faun.pub/switch-easily-between-multiple-kubernetes-version-on-macos-9d61b9bc8287
 # switch between cli tool versions with asdf
 # asdf plugin add kubectl && asdf install kubectl 1.18.19 && asdf global kubectl 1.18.19
-source /usr/local/opt/asdf/libexec/asdf.sh
+# source /usr/local/opt/asdf/libexec/asdf.sh
 
 # FZF
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/ENeuhaus/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/ENeuhaus/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/ENeuhaus/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/ENeuhaus/google-cloud-sdk/completion.zsh.inc'; fi
+# [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh)

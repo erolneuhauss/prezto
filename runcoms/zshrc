@@ -10,27 +10,27 @@
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
-
 # Executes commands at the start of an interactive session.
 #
 # Authors:
 #   Sorin Ionescu <sorin.ionescu@gmail.com>
+
+source "$HOME/.zprezto/runcoms/path.zsh"
 
 # Source Prezto.
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
+# helm, kubectl, yq
+# Manual update required, e.g. (kubectl completion zsh > "$HOME/.zsh-completions/_kubectl")
+fpath=("$HOME/.zsh-completions" $fpath)
+
 # Customize to your needs...
 export USER=${USER:l}
-source "$HOME/.zprezto/runcoms/path.zsh"
 source "$HOME/.zprezto/runcoms/exports.zsh"
 source "$HOME/.zprezto/runcoms/functions.zsh"
 source "$HOME/.zprezto/runcoms/external.zsh"
-
-# helm, kubectl, yq
-# Manual update required, e.g. (kubectl completion zsh > "$HOME/.zprezto-contrib/my-completion/_kubectl")
-fpath=($fpath "$HOME/.zprezto-contrib/my-completion")
 
 source "$HOME/.zprezto/runcoms/aliases.zsh"
 source "$HOME/.zprezto/runcoms/keybindings.zsh"
@@ -38,7 +38,7 @@ source "$HOME/.zprezto/runcoms/keybindings.zsh"
 autoload -Uz compinit
 compinit -d "${ZDOTDIR:-$HOME}/.zcompdump"
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f "$HOME/.p10k.zsh" ]] || source "$HOME/.p10k.zsh"
-
 # zprof # https://www.bigbinary.com/blog/zsh-profiling
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

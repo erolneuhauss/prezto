@@ -6,26 +6,26 @@
 #
 
 # Ensure that a non-login, non-interactive shell has a defined environment.
-if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
+if [[ ("$SHLVL" -eq 1 && ! -o LOGIN) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprofile"
 fi
 
 # Determine workplace location and number of displays
 retrieve_workplace() {
-  current_ssid=$(ipconfig getsummary en0 | awk -F ' SSID : '  '/ SSID : / {print $2}')
+  current_ssid=$(ipconfig getsummary en0 | awk -F ' SSID : ' '/ SSID : / {print $2}')
   external_monitor_connected=$(system_profiler SPDisplaysDataType | grep -c "Resolution")
 
   # Use a case statement to set WORKPLACE based on SSID
   case "$current_ssid" in
-      "OBI")
-          export WORKPLACE="office"
-          ;;
-      'FRITZ!Box 6690 QH')
-          export WORKPLACE="home"
-          ;;
-      *)
-          export WORKPLACE="unknown"
-          ;;
+  "OBI")
+    export WORKPLACE="office"
+    ;;
+  'FRITZ!Box 6690 QH')
+    export WORKPLACE="home"
+    ;;
+  *)
+    export WORKPLACE="unknown"
+    ;;
   esac
 
   # Override WORKPLACE to mobile if only internal monitor is connected
@@ -34,4 +34,4 @@ retrieve_workplace() {
   fi
 }
 
-retrieve_workplace
+# retrieve_workplace
