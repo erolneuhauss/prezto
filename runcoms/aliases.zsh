@@ -66,6 +66,11 @@ alias gdis="git restore"
 # alias tfda='tfd -auto-approve'
 # alias fuck="fuck -y"
 
+# tmux
+alias t="tmux attach || tmux new"
+alias ta="tmux attach"
+alias tl="tmux ls"
+
 # Basic commands
 alias jl='jira issue list'
 alias jv='jira issue view'
