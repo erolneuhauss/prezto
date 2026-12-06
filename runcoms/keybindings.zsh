@@ -1,4 +1,6 @@
 # ~/.zprezto/runcoms/keybindings.zsh
+# # Allow a second for multi-key sequences such as Ctrl-G, b
+KEYTIMEOUT=100
 
 # Define zle widget for toggling kubecontext
 bindkey '^]' kube-toggle  # ctrl-] to toggle kubecontext in powerlevel10k prompt
