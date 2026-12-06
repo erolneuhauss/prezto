@@ -7,7 +7,9 @@
 # source <(kustomize completion zsh)
 
 eval "$(direnv hook zsh)"
-eval "$(fasd --init auto)"
+
+# fasd is provided through Prezto’s fasd module in zpreztorc
+# eval "$(fasd --init auto)"
 
 # I would loved to used thefuck. But it is to slow with my setup and history function
 # eval "$(thefuck --alias)"
