@@ -23,7 +23,9 @@ export FZF_DEFAULT_OPTS="
 
 export GREP_COLORS='mt=31;40' # BSD.
 export KUBECONFIG="${HOME}/.kube/config"
-export MANPATH="$HOME/.local/share/man:$MANPATH"
-export MANPATH="/usr/local/share/man"
+
+# Add custom locations while retaining paths from /etc/manpath.config.
+export MANPATH="$HOME/.local/share/man:/usr/local/share/man:"
+
 export MOAR='-quit-if-one-screen'
 export REGISTRY_AUTH_FILE=$HOME/.config/containers/auth.json
