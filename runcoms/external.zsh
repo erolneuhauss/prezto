@@ -20,3 +20,9 @@ eval "$(fasd --init auto)"
 # FZF
 # [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 source <(fzf --zsh)
+
+# Git object pickers powered by fzf
+FZF_GIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh"
+if [[ -r "$FZF_GIT_HOME/fzf-git.sh" ]]; then
+  source "$FZF_GIT_HOME/fzf-git.sh"
+fi
