@@ -28,3 +28,9 @@ FZF_GIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh"
 if [[ -r "$FZF_GIT_HOME/fzf-git.sh" ]]; then
   source "$FZF_GIT_HOME/fzf-git.sh"
 fi
+
+# jira-cli command completion plus dynamic completion of assigned issues.
+if (( $+commands[jira] )); then
+  source <(jira completion zsh)
+  compdef _jira_with_my_issues jira
+fi

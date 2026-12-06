@@ -167,3 +167,58 @@ sf() {
   [[ -n $file ]] && nvim "$file"
 }
 
+# Complete assigned, unfinished Jira issue keys for `jira issue move`.
+# jira-cli's generated completion handles every other argument.
+_jira_my_issue_keys() {
+  local -a issues
+  local key description
+
+  while IFS=$'\t' read -r key description; do
+    [[ $key == [[:alnum:]]##-[[:digit:]]## ]] || continue
+    issues+=("${key}:${description}")
+  done < <(
+    jira issue list \
+      --jql 'assignee = currentUser() AND statusCategory != Done' \
+      --plain \
+      --columns TYPE,KEY,SUMMARY,STATUS 2>/dev/null |
+      awk 'NR > 1 {
+        type=$1
+        key=$2
+        status=$NF
+
+        if ($(NF-2) == "On" && $(NF-1) == "Hold" && $NF == "(WIP)") {
+          status="On Hold (WIP)"
+          NF-=3
+        } else if ($(NF-1) == "In" && $NF == "Progress") {
+          status="In Progress"
+          NF-=2
+        } else if ($(NF-1) == "Tech" && $NF == "Review") {
+          status="Tech Review"
+          NF-=2
+        } else {
+          NF--
+        }
+
+        $1=""
+        $2=""
+        sub(/^ +/, "")
+        summary=$0
+
+        # Fixed-width fields stay aligned in completion menus; tabs do not,
+        # because every entry already has a differently sized completion prefix.
+        printf "%s\t%-10s  %-56s  %s\n", key, type, summary, status
+      }'
+  )
+
+  _describe -t jira-my-issues 'assigned Jira issue' issues
+}
+# Layer issue-key completion over jira-cli's generated Zsh completion.
+_jira_with_my_issues() {
+  if (( CURRENT == 4 )) && [[ $words[2] == issue ]] &&
+     [[ $words[3] == (move|mv|transition) ]]; then
+    _jira_my_issue_keys
+    return
+  fi
+
+  _jira "$@"
+}
