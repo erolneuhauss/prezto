@@ -1,8 +1,10 @@
 # ~/.zprezto/runcoms/functions.zsh
-
-cg() {
-  source "$HOME/.local/bin/clonegit.sh" "${1}"
-}
+# this is not really an issue, because
+# gfc https://gitlab.com/mmanuelgg/jira-notes.nvim ~/gitlab.com/mmanuelgg/jira-notes.nvim
+# produces any number of parent directories
+# cg() {
+#   source "$HOME/.local/bin/clonegit.sh" "${1}"
+# }
 
 # zsh doesn't have a builtin help command
 help(){
