@@ -121,3 +121,49 @@ function kube-toggle() {
 }
 
 zle -N kube-toggle
+
+# Interactively select a frecent fasd directory using fzf.
+unalias zz 2>/dev/null
+
+zz() {
+  local dir
+
+  dir=$(
+    fasd -sd |
+      fzf \
+        --preview-window=hidden \
+        --height=40% \
+        --layout=reverse \
+        --info=inline \
+        --nth=2.. \
+        --tac \
+        --no-sort \
+        --query="$*" \
+        --accept-nth=2..
+  ) || return
+
+  [[ -n $dir ]] && builtin cd -- "$dir"
+}
+
+# Interactively select a frecent fasd file using fzf.
+unalias sf 2>/dev/null
+
+sf() {
+  local file
+
+  file=$(
+    fasd -sf |
+      fzf \
+        --height=40% \
+        --layout=reverse \
+        --info=inline \
+        --nth=2.. \
+        --tac \
+        --no-sort \
+        --query="$*" \
+        --accept-nth=2..
+  ) || return
+
+  [[ -n $file ]] && nvim "$file"
+}
+
